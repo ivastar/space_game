@@ -3,13 +3,28 @@ body {
     padding: 0;
     color: rgba(255, 255, 255, 0.87);
     background-color: #0f0f0f;
+    overscroll-behavior: none; /* no pull-to-refresh or bouncing while you steer */
 }
 
+/* The game fills the part of the screen you can actually see. On phones, 100vh is the
+   height with the browser's toolbars hidden, so the bottom of the game (the touch console
+   and the buttons) ended up underneath the toolbar. 100dvh is the visible height, and it
+   changes when the toolbar slides in or out. Older browsers that don't know dvh use 100vh. */
 #app {
     width: 100%;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
+    /* Keep clear of the iPhone home bar and rounded corners. */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    box-sizing: border-box;
+}
+
+/* Phaser shrinks the game to fit inside this box. */
+#game-container {
+    width: 100%;
+    height: 100%;
 }
