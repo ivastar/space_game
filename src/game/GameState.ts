@@ -74,6 +74,10 @@ export function loadGame(): GameState | null {
             parts: { ...fresh.parts, ...saved.parts },
             upgrades: { ...fresh.upgrades, ...saved.upgrades },
         };
+        // The Scout became the Rachit Clone: a saved Scout turns into one.
+        const renamed = (ship: string) => (ship === 'scout' ? 'rachitClone' : ship) as ShipType;
+        state.ownedShips = state.ownedShips.map(renamed);
+        state.activeShip = renamed(state.activeShip);
         // Forget ships and systems that aren't in the game any more.
         state.ownedShips = state.ownedShips.filter(ship => SHIP_TYPES.includes(ship));
         if (!state.ownedShips.includes(STARTING_SHIP)) state.ownedShips.unshift(STARTING_SHIP);

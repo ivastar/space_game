@@ -15,7 +15,7 @@ import {
     JUMP_SPEED_MULTIPLIER, JUMP_OBJECTS_FADE,
     LEVELS, JUMP_DISTANCE_FACTOR, ARRIVAL_DELAY,
     SPEED_UPGRADE_STEP, FIRE_RATE_UPGRADE_STEP, SONIC_FIRE_DELAY, SONIC_POOL_SIZE,
-    SHIPS, NEW_THING_ORDER, NEW_THING_NAMES, NEW_THING_BANNER_TIME, BOT_SHIP_CHANCE, BOT_SHIP_HEALTH, isIntroduced,
+    SHIPS, NEW_THING_ORDER, NEW_THING_NAMES, NEW_THING_BANNER_TIME, BOT_SHIP_CHANCE, BOT_SHIP_HEALTH, KLON_SHIP_CHANCE, KLON_SHIP_HEALTH, isIntroduced,
 } from '../../config';
 import { Starfield } from '../objects/Starfield';
 import type { LevelSettings, NewThing, ShipSettings } from '../../config';
@@ -281,17 +281,22 @@ export class LevelScene extends Scene {
 
         const zigzag = this.has('zigzagShips') && Math.random() < ENEMY_ZIGZAG_CHANCE;
         const shooter = this.has('shooterShips') && Math.random() < this.level.enemyShooterChance;
-        const bot = this.has('botShips') && Math.random() < BOT_SHIP_CHANCE;
+        // The tougher kinds of ship: a dark Klon (3 hits), a bot (2 hits), or else a plain guard (1 hit).
+        const klon = this.has('klonShips') && Math.random() < KLON_SHIP_CHANCE;
+        const bot = !klon && this.has('botShips') && Math.random() < BOT_SHIP_CHANCE;
+        const [texture, health] = klon ? [ASSET_KEYS.enemyKlon, KLON_SHIP_HEALTH]
+            : bot ? [ASSET_KEYS.enemyBot, BOT_SHIP_HEALTH]
+            : [ASSET_KEYS.enemyGuard, 1];
         // Keep zig-zaggers far enough from the edges that their swing stays on screen.
         const margin = SHIP_DISPLAY_SIZE / 2 + (zigzag ? ENEMY_ZIGZAG_AMPLITUDE : 0);
         const x = Phaser.Math.Between(margin, GAME_WIDTH - margin);
 
         enemy.spawn(
             x,
-            bot ? ASSET_KEYS.enemyBot : ASSET_KEYS.enemyGuard,
+            texture,
             zigzag ? 'zigzag' : 'straight',
             shooter,
-            bot ? BOT_SHIP_HEALTH : 1,
+            health,
             this.enemyBullets,
             this.time.now,
         );

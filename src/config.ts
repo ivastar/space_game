@@ -13,6 +13,7 @@ export const ASSET_KEYS = {
     playerShip: 'shasha_guard',
     enemyGuard: 'zak_guard',
     enemyBot: 'zak_bot_ship',
+    enemyKlon: 'dark-rachit-klon-ship',
     bullet: 'bullet',
     enemyBullet: 'enemyBullet',
     shieldIcon: 'shieldIcon', // classic style only
@@ -138,7 +139,8 @@ export const NEW_THING_ORDER = [
     'hyperdriveTokens', // Zeta
     'storms', // Eta
     'shooterShips', // Theta
-    'botShips', // Iota — from Kappa on, nothing new: levels just get harder
+    'botShips', // Iota
+    'klonShips', // Kappa — from Lambda on, nothing new: levels just get harder
 ] as const;
 export type NewThing = typeof NEW_THING_ORDER[number];
 
@@ -156,11 +158,14 @@ export const NEW_THING_NAMES: Record<NewThing, string> = {
     storms: 'EM storms! Touching one is deadly.',
     shooterShips: 'Watch out: these ships shoot back!',
     botShips: 'Bot ships! They take two hits.',
+    klonShips: 'Dark Rachit Klon ships! They take three hits.',
 };
 export const NEW_THING_BANNER_TIME = 3500; // ms the "new thing" banner stays up
 
 export const BOT_SHIP_CHANCE = 0.3; // 0..1, chance a new enemy is a bot ship (once bot ships are introduced)
 export const BOT_SHIP_HEALTH = 2; // laser hits a bot ship can take
+export const KLON_SHIP_CHANCE = 0.2; // 0..1, chance a new enemy is a dark Rachit Klon ship (once they're introduced)
+export const KLON_SHIP_HEALTH = 3; // laser hits a dark Rachit Klon ship can take
 
 export interface LevelSettings {
     name: string; // the star system you're flying to
@@ -246,7 +251,7 @@ export const SONIC_WIDTH = 90; // px on screen
 export const SONIC_POOL_SIZE = 6;
 
 // Phase 12: building ships and the garage
-export const SHIP_TYPES = ['guard', 'scout', 'fighter', 'freighter'] as const;
+export const SHIP_TYPES = ['guard', 'rachitClone', 'fighter', 'freighter'] as const;
 export type ShipType = typeof SHIP_TYPES[number];
 
 export interface ShipSettings {
@@ -272,12 +277,12 @@ export const SHIPS: Record<ShipType, ShipSettings> = {
         recipe: {},
         speed: 1, fireDelay: 1, shields: 0, partsPerPickup: 1,
     },
-    scout: {
-        name: 'Scout',
-        description: 'Small and very fast, but fragile.',
-        sprite: 'shasha_guard', tint: 0x9fffb0, displayWidth: 64,
+    rachitClone: {
+        name: 'Rachit Clone',
+        description: "A copy of Rachit's ship. A bit faster.",
+        sprite: 'rachit-clone-ship', tint: 0xffffff, displayWidth: 72,
         recipe: { engine: 2, wing: 2, cockpit: 1 },
-        speed: 1.35, fireDelay: 1, shields: -1, partsPerPickup: 1,
+        speed: 1.15, fireDelay: 1, shields: 0, partsPerPickup: 1,
     },
     fighter: {
         name: 'Fighter',

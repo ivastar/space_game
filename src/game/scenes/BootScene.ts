@@ -15,6 +15,8 @@ export class BootScene extends Scene {
         this.load.image(ASSET_KEYS.playerShip, 'shasha_guard.png');
         this.load.image(ASSET_KEYS.enemyGuard, 'zak_guard.png');
         this.load.image(ASSET_KEYS.enemyBot, 'zak_bot_ship.png');
+        this.load.image(ASSET_KEYS.enemyKlon, 'dark-rachit-klon-ship.png');
+        this.load.image('rachit-clone-ship', 'rachit-clone-ship.png');
 
         // Everything else in the pencil style: sprites, one PNG file each, named after its key.
         if (isPencil) {
